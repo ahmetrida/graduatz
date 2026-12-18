@@ -1,0 +1,155 @@
+.result-main {
+  --result-gap: clamp(24px, 3.34vw, 48px);
+  --result-text: clamp(18px, 1.67vw, 24px);
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+.result-edit {
+  color: var(--colour-link, var(--colour-accent));
+  font: inherit;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.result-edit:hover { text-decoration: underline; }
+
+/* Single-column stacks avoid repeated grid track sizing on every mark edit in WebKit. */
+.result-body, .result-card, .result-subject, .result-assessment {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  gap: var(--result-gap);
+}
+.result-summary, .result-exports, .result-related, .result-identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--result-gap);
+}
+.result-body { gap: clamp(32px, 4.45vw, 64px); }
+
+.result-line, .result-grade, .result-badge, .result-feedback {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: clamp(16px, 2.78vw, 40px);
+}
+.result-card :is(h2, h3) {
+  margin: 0;
+  font: 500 clamp(21px, 1.95vw, 28px) / 1.4 var(--font-display);
+}
+.result-line .ui-toggle {
+  min-block-size: 72px;
+  padding: 12px 16px;
+  border: 1px solid var(--colour-border);
+  border-radius: 999px;
+}
+.result-line .ui-toggle__track { flex: none; }
+.result-subject, .result-summary {
+  border-block-start: 1px solid var(--colour-border);
+  padding-block-start: calc(var(--result-gap) - 1px);
+  font: 400 var(--result-text) / 1.25 var(--font-input);
+}
+.result-subject { gap: clamp(24px, 2.78vw, 40px); }
+.result-identity { gap: 16px; max-inline-size: 603px; flex: 1 1 min(100%, 320px); }
+.result-grade { gap: clamp(16px, 2vw, 28px); }
+.result-grade div {
+  text-align: right;
+  font-size: 16px;
+  color: var(--colour-muted-text);
+}
+.result-grade div strong {
+  display: block;
+  font: 700 clamp(22px, 2.09vw, 30px) / 1.25 var(--font-display);
+  color: var(--colour-main-text);
+}
+.result-badge {
+  justify-content: center;
+  gap: 12px;
+  min-inline-size: 160px;
+  min-block-size: 60px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--colour-strong-border);
+  background: var(--colour-tertiary);
+}
+.result-badge strong { font: 700 clamp(22px, 1.95vw, 28px) / 1.25 var(--font-display); color: var(--colour-accent); }
+.result-badge[data-fail="true"] { border-color: var(--colour-error); }
+.result-badge[data-fail="true"] strong, .result-assessment[data-below="true"] :is(p, input.ds-stepper-value) {
+  border-color: var(--colour-error);
+  color: var(--colour-error);
+}
+
+.result-parts, .result-qualifier {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  align-items: start;
+  gap: 32px clamp(32px, 5.56vw, 80px);
+}
+.result-assessment { gap: 20px; }
+.result-identity h3, .result-assessment p { min-block-size: clamp(30px, 2.78vw, 40px); }
+.result-assessment p { line-height: clamp(30px, 2.78vw, 40px); }
+.result-assessment p, .result-subject > p, .result-notes { color: var(--colour-muted-text); }
+.result-explanation {
+  padding: 22px 24px;
+  text-align: center;
+  border: 1px solid var(--colour-border);
+  border-radius: 40px;
+  background: var(--colour-tertiary);
+}
+.result-qualifier { gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.result-qualifier label { position: relative; }
+.result-qualifier input { position: absolute; inset: 0; margin: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.result-qualifier span {
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+  min-block-size: clamp(52px, 5vw, 72px);
+  border: 1px solid var(--colour-strong-border);
+  background: var(--colour-canvas);
+}
+.result-qualifier input:checked + span { background: var(--colour-secondary); border-color: var(--colour-accent); font-weight: 500; }
+.result-qualifier input:focus-visible + span { outline: 2px solid var(--colour-accent); outline-offset: 3px; }
+.result-elective .ds-field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.result-elective .ds-dropdown-trigger { background: var(--colour-tertiary); }
+.result-main:has(.ds-dropdown-panel) .floating-overview { display: none; }
+
+.result-feedback { justify-content: center; text-align: center; font: 500 clamp(20px, 2.23vw, 32px) / 1.4 var(--font-display); }
+.result-feedback img { object-fit: contain; }
+.result-notes, .result-exports { text-align: center; font: 400 clamp(16px, 1.4vw, 20px) / 1.5 var(--font-display); }
+.result-notes { font-style: italic; }
+.result-related, .result-exports { gap: 24px; }
+.result-exports .ui-button[data-variant="secondary"]:disabled {
+  color: var(--colour-link, var(--colour-accent));
+  border-color: var(--colour-primary);
+  background: var(--colour-surface);
+}
+.result-related .ui-button {
+  justify-content: space-between;
+  min-block-size: clamp(56px, 6.25vw, 90px);
+  text-align: start;
+  border-color: var(--colour-border);
+}
+.result-related .ds-field-chevron { transform: rotate(-90deg); }
+.result-main :is(button, input) { scroll-margin-block-end: min(32vh, 260px); }
+@media (min-width: 769px) and (max-width: 1250px) {
+  .result-main .floating-overview-metric dt { font-size: 1.25rem; }
+  .result-main .floating-overview-metric dd { font-size: 2rem; }
+  .result-main .floating-overview-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 720px) {
+  .result-line .ui-toggle { min-block-size: 56px; padding: 8px 12px; font-size: 18px; }
+  .result-grade { justify-content: space-between; flex: 1 1 100%; }
+  .result-grade div { text-align: start; }
+  .result-badge { min-inline-size: 120px; min-block-size: 48px; }
+  .result-assessment .ds-stepper-label { flex-basis: 100%; }
+  .result-assessment .ds-stepper-value { inline-size: clamp(60px, 18vw, 80px); }
+  .result-assessment .ds-stepper-row { gap: 8px; }
+  .result-identity { gap: 8px; }
+  .result-feedback img { width: 80px; height: 100px; }
+}
+@media (max-height: 500px) {
+  .result-main .floating-overview { display: none; }
+}

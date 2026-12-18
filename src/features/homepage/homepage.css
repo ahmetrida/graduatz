@@ -1,0 +1,46 @@
+.site-header:has(.fixture-label) { flex-wrap: wrap; }
+
+.fixture-label,
+.home-status,
+.coverage-note,
+.feedback-local {
+  color: var(--colour-main-text);
+  text-align: center;
+  font: 400 1rem / 1.5 var(--font-input);
+}
+
+.home-status button {
+  border: 0;
+  padding: 8px;
+  color: var(--colour-link, var(--colour-main-text));
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.semester-type {
+  display: flex;
+  align-items: center;
+}
+
+.academic-home { padding-block-end: clamp(16px, 2.5vw, 36px); }
+.coverage-note {
+  display: block;
+  margin-block-start: 4px;
+}
+
+.semester-note { font: 400 clamp(16px, 1.4vw, 20px) / 1.25 var(--font-display); }
+
+.site-page h1:focus { outline: none; }
+
+@media (max-width: 980px) {
+  .site-header:has(.fixture-label) { gap: 4px; padding-block: 8px; }
+  .fixture-label { order: 1; inline-size: 100%; font-size: 0.875rem; }
+}
+
+.academic-attribution {
+  flex-basis: 100%;
+  order: 1;
+  font: 400 1rem / 1.5 var(--font-input);
+}

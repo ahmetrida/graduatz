@@ -1,0 +1,303 @@
+.graduatz-dialog {
+  box-sizing: border-box;
+  inline-size: 654px;
+  max-inline-size: calc(100% - 32px);
+  max-block-size: calc(100dvh - 32px);
+  margin: auto;
+  padding: 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--colour-main-text);
+  background: var(--colour-tertiary);
+  border: 1.6px solid var(--colour-border);
+  border-radius: 40px;
+}
+
+@media (min-width: 721px) {
+  .graduatz-dialog { min-block-size: min(459.8px, calc(100dvh - 32px)); }
+}
+
+.graduatz-dialog::backdrop {
+  background-color: var(--colour-dialog-overlay, color-mix(in srgb, var(--colour-branding) 24%, transparent));
+  backdrop-filter: blur(8px);
+}
+
+:root:has(.graduatz-dialog[open]) {
+  overflow: hidden;
+}
+
+.dialog-content {
+  display: grid;
+  gap: 32px;
+  padding: 32px;
+  background: var(--colour-surface);
+  border: 1.2px solid var(--colour-secondary);
+  border-radius: 32px;
+}
+
+.dialog-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.dialog-emblem {
+  display: grid;
+  place-items: center;
+  inline-size: 64px;
+  block-size: 64px;
+  color: var(--colour-accent);
+  background: var(--colour-tertiary);
+  border: 1px solid var(--colour-secondary);
+  border-radius: 50%;
+}
+
+.dialog-emblem-icon {
+  display: block;
+  inline-size: 24px;
+  block-size: 31px;
+  background: currentColor;
+  mask: url("./layer-assets/academic-details.svg") center no-repeat;
+}
+
+.layer-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  margin-inline-start: auto;
+  padding: 0;
+  color: var(--colour-main-text);
+  background: var(--colour-tertiary);
+  border: 1px solid var(--colour-secondary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.layer-close:focus-visible {
+  outline: 2px solid var(--colour-accent);
+  outline-offset: 3px;
+}
+
+.layer-close-icon {
+  inline-size: 14px;
+  block-size: 14px;
+  background: currentColor;
+  mask: url("./layer-assets/close.svg") center no-repeat;
+}
+
+.dialog-copy {
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+
+.dialog-copy > h2,
+.dialog-copy > p {
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+.dialog-copy > h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.dialog-copy > p {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+
+.dialog-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(176px, 100%), 1fr));
+  gap: 16px;
+}
+
+.dialog-actions > button {
+  min-block-size: 81.2px;
+  font: 400 24px / 1.25 var(--font-input);
+  white-space: normal;
+}
+
+.dialog-actions > [data-variant="secondary"] {
+  background: var(--colour-canvas);
+  border-color: var(--colour-disabled);
+}
+
+.scroll-fade {
+  position: relative;
+}
+
+.scroll-fade-viewport {
+  overflow: auto;
+  overscroll-behavior-block: contain;
+}
+
+.scroll-fade-content {
+  display: flow-root;
+}
+
+.scroll-fade[data-top-fade]::before,
+.scroll-fade[data-bottom-fade]::after {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  block-size: min(10%, var(--scroll-fade-size, 23.1px));
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(
+    var(--scroll-fade-direction),
+    var(--scroll-fade-surface, var(--colour-tertiary)),
+    color-mix(in srgb, var(--scroll-fade-surface, var(--colour-tertiary)) 40%, transparent) 50%,
+    transparent
+  );
+}
+
+.scroll-fade[data-top-fade]::before {
+  --scroll-fade-direction: to bottom;
+
+  inset-block-start: 0;
+}
+
+.scroll-fade[data-bottom-fade]::after {
+  --scroll-fade-direction: to top;
+
+  inset-block-end: 0;
+}
+
+.floating-overview {
+  position: fixed;
+  z-index: 3;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: grid;
+  justify-items: center;
+  padding: 40px max(16px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.floating-overview[data-placement="contained"] { position: relative; z-index: auto; }
+
+.floating-overview::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, var(--colour-tertiary) 60%);
+  content: "";
+}
+
+:root:has(dialog[open]) .floating-overview {
+  display: none;
+}
+
+.floating-overview-panel {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  inline-size: min(100%, 1280px);
+  min-block-size: 169px;
+  padding: 16px;
+  color: var(--colour-main-text);
+  background: var(--colour-tertiary);
+  border: 1.5px solid var(--colour-border);
+  border-radius: 40px;
+  box-shadow: 0 8px 12px color-mix(in srgb, var(--colour-main-text) 7.84%, transparent);
+}
+
+.floating-overview-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(176px, 100%), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+.floating-overview-metric {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-inline-size: 0;
+  font-family: var(--font-display);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.floating-overview-metric dt {
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.floating-overview-metric dd {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.floating-overview-metric dd[data-tone="success"] {
+  color: var(--colour-success, var(--colour-main-text));
+}
+
+.floating-overview-metric dd[data-tone="error"] {
+  color: var(--colour-error, var(--colour-main-text));
+}
+
+.floating-overview-dismiss {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  pointer-events: auto;
+}
+
+@media (max-width: 48rem) {
+  .dialog-content {
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .dialog-copy > h2 {
+    font-size: 1.5rem;
+  }
+
+  .dialog-copy > p {
+    font-size: 1.125rem;
+  }
+
+  .dialog-actions > button {
+    min-block-size: 44px;
+  }
+
+  .floating-overview {
+    padding-block: 20px max(16px, env(safe-area-inset-bottom));
+  }
+
+  .floating-overview-panel {
+    min-block-size: 0;
+    padding: 16px 32px 16px 16px;
+    border-radius: 24px;
+  }
+
+  .floating-overview-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .floating-overview-metric {
+    gap: 4px;
+  }
+
+  .floating-overview-metric dt {
+    font-size: 0.875rem;
+  }
+
+  .floating-overview-metric dd {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,24 @@
+/* Latin subsets of the approved variable fonts under Fonts/. Each
+   WOFF2 embeds its original copyright and SIL OFL 1.1 notice. */
+@font-face {
+  font-family: "Google Sans";
+  src: url("./type-assets/google-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F, U+2190-22FF, U+25A0-25FF;
+}
+
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("./type-assets/google-sans-flex.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 1 1000;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F, U+2190-22FF, U+25A0-25FF;
+}
+
+:root {
+  --font-display: "Google Sans", system-ui, sans-serif;
+  --font-input: "Google Sans Flex", system-ui, sans-serif;
+}

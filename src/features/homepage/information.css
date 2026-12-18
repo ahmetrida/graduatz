@@ -1,0 +1,90 @@
+.feedback-form,
+.feedback-form fieldset,
+.privacy-topics,
+.issue-description {
+  display: grid;
+  min-inline-size: 0;
+  gap: clamp(20px, 2.78vw, 40px);
+}
+
+.feedback-form { gap: clamp(24px, 3.34vw, 48px); }
+.feedback-form fieldset { margin: 0; padding: 0; border: 0; }
+.issue-description, .privacy-topics { gap: 24px; }
+.long-text-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+.feedback-form textarea {
+  min-block-size: 160px;
+  resize: vertical;
+  padding: clamp(16px, 1.67vw, 24px);
+  border-radius: clamp(24px, 2.78vw, 40px);
+  line-height: 1.35;
+}
+
+.feedback-form fieldset > .attachment-notice {
+  padding: 0;
+  font: 400 clamp(16px, 1.67vw, 24px) / 1.25 var(--font-input);
+}
+.feedback-form .attachment-notice .attachment-icon { inline-size: 30px; block-size: 30px; }
+.preview-main:has(.feedback-local) {
+  padding-block-end: 20px;
+}
+.feedback-content { display: grid; min-inline-size: 0; gap: 20px; }
+.feedback-form #issue-privacy { font-size: 0.875em; }
+.feedback-form .ds-dropdown-panel { inline-size: 100%; }
+
+.privacy-topic {
+  background: var(--colour-secondary);
+  box-shadow: inset 0 0 0 0.4px var(--colour-primary);
+  border-radius: clamp(24px, 2.78vw, 40px);
+}
+
+.privacy-topic button {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  inline-size: 100%;
+  padding: 24px;
+  border-radius: inherit;
+  text-align: start;
+  border: none;
+  background: transparent;
+  color: var(--colour-link, var(--colour-primary));
+  font: 500 clamp(20px, 2.23vw, 32px) / 1.5 var(--font-display);
+}
+
+.privacy-topic h2 { border-radius: inherit; }
+.privacy-topic button span {
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.4px var(--colour-primary);
+  background-color: var(--colour-tertiary);
+  font-size: 28px;
+}
+
+.privacy-topic button span:last-child::after {
+  content: "";
+  display: block;
+  inline-size: 18px;
+  block-size: 18px;
+  background-color: currentColor;
+  mask: url("../../ui/layer-assets/expand.svg") center no-repeat;
+}
+.privacy-topic button[aria-expanded="true"] span:last-child::after {
+  mask-image: url("../../ui/layer-assets/collapse.svg");
+}
+.privacy-topic p {
+  padding: 0 24px 24px;
+  font: 400 clamp(18px, 1.95vw, 28px) / 1.714286 var(--font-display);
+}
+
+@media (max-width: 720px) {
+  .privacy-topic button { gap: 10px; padding: 16px; }
+  .privacy-topic button span { inline-size: 34px; block-size: 34px; font-size: 20px; }
+  .privacy-topic p { padding: 0 16px 16px; }
+  .privacy-topics { gap: 16px; }
+}

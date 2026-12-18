@@ -1,0 +1,223 @@
+/* Semantic paints resolved from the official Graduatz Colour Library, page 2018:2003. */
+:root {
+  --colour-white: #ffffff;
+}
+
+:root,
+[data-appearance="light"] {
+  color-scheme: light;
+  --colour-neutral-border: #dedfe5;
+  --colour-success: #3f8b22;
+  --colour-success-text: #24571e;
+  --colour-error: #b72929;
+  --colour-warning: #765500;
+  --colour-success-surface: #d3e1cd;
+  --colour-error-surface: #fce4e4;
+  --colour-warning-surface: #eee2bd;
+}
+
+[data-appearance="dark"] {
+  color-scheme: dark;
+  --colour-dialog-overlay: #0000003d;
+  --colour-neutral-border: #44424a;
+  --colour-success: #8edc72;
+  --colour-success-text: #b2eca3;
+  --colour-error: #ff9a9a;
+  --colour-warning: #f2cb70;
+  --colour-success-surface: #233a26;
+  --colour-error-surface: #43252a;
+  --colour-warning-surface: #423715;
+}
+
+/* Purple/Light Colour Library frame 2018:2548 */
+:root,
+[data-accent="purple"][data-appearance="light"] {
+  --colour-primary: #7651ad;
+  --colour-accent: #654695;
+  --colour-secondary: #ece7f4;
+  --colour-tertiary: #f7f5fa;
+  --colour-main-text: #413059;
+  --colour-muted-text: #644a7d;
+  --colour-border: #e2daee;
+  --colour-branding: #2e2141;
+  --colour-surface: #fdfcfe;
+  --colour-canvas: #faf8fc;
+  --colour-hover: #644593;
+  --colour-pressed: #553a7d;
+  --colour-on-accent: #ffffff;
+  --colour-strong-border: #d3c7e5;
+  --colour-disabled: #ece7f4;
+}
+
+/* Purple/Dark Colour Library frame 2018:2616 */
+[data-accent="purple"][data-appearance="dark"] {
+  --colour-primary: #b09acf;
+  --colour-accent: #bdabd8;
+  --colour-secondary: #281f36;
+  --colour-tertiary: #1e1827;
+  --colour-main-text: #eae5f3;
+  --colour-muted-text: #d5c9e6;
+  --colour-border: #3d2c57;
+  --colour-branding: #f4f1f8;
+  --colour-surface: #1a1621;
+  --colour-canvas: #17141c;
+  --colour-hover: #c0afd9;
+  --colour-pressed: #cfc2e2;
+  --colour-on-accent: #17141a;
+  --colour-strong-border: #8b6bb9;
+  --colour-disabled: #2d223f;
+}
+
+/* Pink/Light Colour Library frame 2018:2004 */
+[data-accent="pink"][data-appearance="light"] {
+  --colour-primary: #933365;
+  --colour-accent: #892856;
+  --colour-secondary: #f3e2e8;
+  --colour-tertiary: #f9f0f5;
+  --colour-main-text: #492d3e;
+  --colour-muted-text: #6b4d5e;
+  --colour-border: #e6d4d9;
+  --colour-branding: #37182a;
+  --colour-surface: #fffcfe;
+  --colour-canvas: #faf3f6;
+  --colour-hover: #892856;
+  --colour-pressed: #702044;
+  --colour-on-accent: #ffffff;
+  --colour-strong-border: #e1cbd7;
+  --colour-disabled: #ede1e4;
+}
+
+/* Pink/Dark Colour Library frame 2018:2072 */
+[data-accent="pink"][data-appearance="dark"] {
+  --colour-primary: #c089a6;
+  --colour-accent: #cb9db5;
+  --colour-secondary: #2d1927;
+  --colour-tertiary: #211520;
+  --colour-main-text: #efe0e8;
+  --colour-muted-text: #dec0cf;
+  --colour-border: #492038;
+  --colour-branding: #f6eff3;
+  --colour-surface: #1c141d;
+  --colour-canvas: #18131a;
+  --colour-hover: #cda1b8;
+  --colour-pressed: #d9b8c9;
+  --colour-on-accent: #17141a;
+  --colour-strong-border: #a3527c;
+  --colour-disabled: #351b2c;
+}
+
+/* Green/Light Colour Library frame 2018:2140 */
+[data-accent="green"][data-appearance="light"] {
+  --colour-primary: #397952;
+  --colour-accent: #316847;
+  --colour-secondary: #e3ece7;
+  --colour-tertiary: #f3f7f5;
+  --colour-main-text: #2a3f36;
+  --colour-muted-text: #455f4e;
+  --colour-border: #d5e3db;
+  --colour-branding: #1d2d28;
+  --colour-surface: #fcfdfc;
+  --colour-canvas: #f7faf8;
+  --colour-hover: #306746;
+  --colour-pressed: #29573b;
+  --colour-on-accent: #ffffff;
+  --colour-strong-border: #c0d4c8;
+  --colour-disabled: #e3ece7;
+}
+
+/* Green/Dark Colour Library frame 2018:2208 */
+[data-accent="green"][data-appearance="dark"] {
+  --colour-primary: #8cb19b;
+  --colour-accent: #a0bfac;
+  --colour-secondary: #1b2724;
+  --colour-tertiary: #181c1e;
+  --colour-main-text: #e1ebe5;
+  --colour-muted-text: #c2d5c9;
+  --colour-border: #243d30;
+  --colour-branding: #eff4f1;
+  --colour-surface: #16181b;
+  --colour-canvas: #15151a;
+  --colour-hover: #a4c1af;
+  --colour-pressed: #bad0c2;
+  --colour-on-accent: #17141a;
+  --colour-strong-border: #578d6c;
+  --colour-disabled: #1e2d27;
+}
+
+/* Saffron/Light Colour Library frame 2018:2276 */
+[data-accent="saffron"][data-appearance="light"] {
+  --colour-primary: #aa5c22;
+  --colour-accent: #924f1d;
+  --colour-secondary: #f3e8e0;
+  --colour-tertiary: #faf5f2;
+  --colour-main-text: #543424;
+  --colour-muted-text: #7f5035;
+  --colour-border: #edddd1;
+  --colour-branding: #3d251a;
+  --colour-surface: #fefdfc;
+  --colour-canvas: #fcf8f6;
+  --colour-hover: #914e1d;
+  --colour-pressed: #7a4218;
+  --colour-on-accent: #ffffff;
+  --colour-strong-border: #e4cbb8;
+  --colour-disabled: #f3e8e0;
+}
+
+/* Saffron/Dark Colour Library frame 2018:2344 */
+[data-accent="saffron"][data-appearance="dark"] {
+  --colour-primary: #cea07f;
+  --colour-accent: #d6b195;
+  --colour-secondary: #32211a;
+  --colour-tertiary: #231919;
+  --colour-main-text: #f2e7de;
+  --colour-muted-text: #e5ccba;
+  --colour-border: #53311c;
+  --colour-branding: #f8f2ed;
+  --colour-surface: #1d1619;
+  --colour-canvas: #191418;
+  --colour-hover: #d8b499;
+  --colour-pressed: #e1c6b2;
+  --colour-on-accent: #17141a;
+  --colour-strong-border: #b77443;
+  --colour-disabled: #3b251b;
+}
+
+/* Yellow/Light Colour Library frame 2018:2412 */
+[data-accent="yellow"][data-appearance="light"] {
+  --colour-primary: #a88620;
+  --colour-link: var(--colour-main-text);
+  --colour-on-interactive: var(--colour-white);
+  --colour-accent: #90731c;
+  --colour-secondary: #f3eee0;
+  --colour-tertiary: #faf8f2;
+  --colour-main-text: #544423;
+  --colour-muted-text: #7e6634;
+  --colour-border: #ede6d0;
+  --colour-branding: #3c301a;
+  --colour-surface: #fefdfc;
+  --colour-canvas: #fcfaf6;
+  --colour-hover: #8f721b;
+  --colour-pressed: #796017;
+  --colour-on-accent: #171308;
+  --colour-strong-border: #e3d8b8;
+  --colour-disabled: #f3eee0;
+}
+
+/* Yellow/Dark Colour Library frame 2018:2480 */
+[data-accent="yellow"][data-appearance="dark"] {
+  --colour-primary: #cdb97e;
+  --colour-accent: #d5c594;
+  --colour-secondary: #32291a;
+  --colour-tertiary: #231e19;
+  --colour-main-text: #f2edde;
+  --colour-muted-text: #e4d9ba;
+  --colour-border: #52431b;
+  --colour-branding: #f8f5ed;
+  --colour-surface: #1d1918;
+  --colour-canvas: #181518;
+  --colour-hover: #d7c798;
+  --colour-pressed: #e1d5b1;
+  --colour-on-accent: #17141a;
+  --colour-strong-border: #b59841;
+  --colour-disabled: #3a301a;
+}

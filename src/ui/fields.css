@@ -1,0 +1,538 @@
+.ds-field {
+  display: grid;
+  min-inline-size: 0;
+  gap: 16px;
+  color: var(--colour-main-text);
+}
+
+.ds-field-label {
+  font: 500 28px / normal var(--font-display);
+}
+
+.ds-field-control {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 80px;
+  padding-inline: 16px;
+  border: 1px solid var(--colour-border);
+  border-radius: 999px;
+  background: var(--field-background, var(--colour-secondary));
+  color: var(--colour-main-text);
+  font: 400 28px / normal var(--font-input);
+}
+
+.ds-field-control:disabled,
+.ds-text-field[data-disabled="true"] {
+  --field-background: var(--colour-neutral-border);
+  cursor: not-allowed;
+}
+
+.ds-field-control[aria-invalid="true"],
+.ds-stepper-value[aria-invalid="true"] {
+  border-color: var(--colour-error);
+}
+
+.ds-field-control::placeholder,
+.ds-dropdown-value[data-placeholder="true"],
+.ds-dropdown-search input::placeholder {
+  color: var(--colour-muted-text);
+  opacity: 1;
+}
+
+.ds-field-error {
+  color: var(--colour-error);
+  font: 400 20px / 1.25 var(--font-display);
+}
+
+.ds-text-field {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.ds-text-field[data-right-overflow="true"]::after {
+  position: absolute;
+  inset-block: 10px;
+  inset-inline-end: 17px;
+  inline-size: 10%;
+  background: linear-gradient(to right, transparent, var(--field-background, var(--colour-secondary)));
+  pointer-events: none;
+  content: "";
+}
+
+.ds-dropdown-anchor {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.ds-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ds-dropdown-value {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.ds-dropdown-label {
+  display: block;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ds-dropdown-label > span {
+  display: block;
+  inline-size: max-content;
+}
+
+.ds-dropdown-label[data-clipped="true"] {
+  mask-image: linear-gradient(to right, black 90%, rgb(0 0 0 / 40%) 95%, transparent);
+}
+
+.ds-field-icon {
+  display: block;
+  flex: none;
+  background: currentColor;
+  mask: var(--field-icon) center / contain no-repeat;
+}
+
+.ds-field-chevron {
+  --field-icon: url("./field-icons/chevron.svg");
+  inline-size: 32px;
+  block-size: 32px;
+}
+
+.ds-field-dismiss {
+  --field-icon: url("./field-icons/dismiss.svg");
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.ds-dropdown-trigger > .ds-field-dismiss {
+  margin-inline: 7px;
+}
+
+.ds-field-search {
+  --field-icon: url("./field-icons/search.svg");
+  inline-size: 26px;
+  block-size: 26px;
+  margin-inline: 3px;
+  color: var(--colour-muted-text);
+}
+
+.ds-field-selected {
+  --field-icon: url("./field-icons/selected.svg");
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.ds-dropdown-panel {
+  position: absolute;
+  inline-size: min(100%, 591px);
+  z-index: 4;
+  inset-block-start: calc(100% + 6px);
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-block-size: min(400px, var(--dropdown-available, 400px));
+  padding: 16px;
+  overflow: auto;
+  border: 1.5px solid var(--colour-border);
+  border-radius: 40px;
+  background: var(--colour-tertiary);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--colour-main-text) 12%, transparent);
+}
+
+.ds-dropdown-panel[data-placement="above"] {
+  inset-block: auto calc(100% + 6px);
+}
+
+.ds-dropdown-search {
+  display: flex;
+  align-items: center;
+  min-block-size: 64px;
+  flex-shrink: 0;
+  gap: 16px;
+  margin-block-end: 8px;
+  padding-inline: 16px;
+  border: 1px solid var(--colour-border);
+  border-radius: 999px;
+  background: var(--colour-surface);
+}
+
+.ds-dropdown-search:focus-within {
+  outline: 2px solid var(--colour-accent);
+  outline-offset: 2px;
+}
+
+.ds-dropdown-search input {
+  flex: 1;
+  min-inline-size: 0;
+  align-self: stretch;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--colour-main-text);
+  font: 400 28px / normal var(--font-input);
+}
+
+.ds-dropdown-search input:focus-visible {
+  outline: none;
+}
+
+.ds-dropdown-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.ds-field-clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--colour-main-text);
+  cursor: pointer;
+}
+
+.ds-dropdown-scroll {
+  max-block-size: 231px;
+}
+
+.ds-dropdown-options {
+  display: grid;
+  gap: 32px;
+}
+
+.ds-dropdown-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 35px;
+  padding: 0;
+  overflow-wrap: anywhere;
+  border: 0;
+  background: transparent;
+  color: var(--colour-main-text);
+  font: 400 28px / normal var(--font-input);
+  text-align: start;
+  cursor: pointer;
+}
+
+.ds-dropdown-option + .ds-dropdown-option::before {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -16px;
+  block-size: 1px;
+  background: var(--colour-border);
+  content: "";
+}
+
+.ds-dropdown-option:focus-visible,
+.ds-dropdown-option:hover {
+  background: var(--colour-secondary);
+}
+
+.ds-dropdown-option[aria-selected="true"] {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 999px;
+  background: var(--colour-secondary);
+}
+
+.ds-dropdown-option:focus-visible {
+  outline: 2px solid var(--colour-accent);
+  outline-offset: -2px;
+}
+
+.ds-dropdown-empty,
+.ds-dropdown-request {
+  margin: 0;
+  font: 400 24px / normal var(--font-input);
+}
+
+.ds-dropdown-request {
+  align-self: start;
+  min-block-size: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--colour-link, var(--colour-primary));
+  text-decoration: underline;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ds-dropdown-empty:not(:empty) {
+  display: grid;
+  gap: 16px;
+  padding-block: 40px;
+  text-align: center;
+  font-size: 28px;
+}
+
+.ds-dropdown-panel[data-filtered="true"] .ds-dropdown-request {
+  align-self: stretch;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--colour-border);
+  font-size: 28px;
+}
+
+.ds-stepper {
+  display: grid;
+  min-inline-size: 0;
+  gap: 8px;
+}
+
+.ds-stepper-row,
+.ds-stepper-values {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 24px / normal var(--font-input);
+}
+
+.ds-stepper-row {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ds-stepper-label {
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+
+.ds-stepper-value {
+  display: grid;
+  place-items: center;
+  inline-size: 80px;
+  block-size: 40px;
+  padding-inline: 8px;
+  border: 1px solid var(--colour-border);
+  border-radius: 999px;
+  background: var(--colour-surface);
+  color: var(--colour-main-text);
+  font: inherit;
+  text-align: center;
+}
+
+.ds-stepper-value:disabled {
+  background: var(--colour-neutral-border);
+}
+
+/* The native spinbutton retains keyboard stepping even with the pill appearance. */
+input.ds-stepper-value {
+  appearance: textfield;
+}
+
+input.ds-stepper-value::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+.ds-slider {
+  --slider-width: 32px;
+  --slider-track: 12px;
+  --slider-progress: calc((100% - var(--slider-width)) * var(--slider-ratio) + var(--slider-width) / 2);
+  appearance: none;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 40px;
+  margin: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ds-slider::-webkit-slider-runnable-track {
+  block-size: var(--slider-track);
+  border: 0.4px solid var(--colour-border);
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--colour-primary) var(--slider-progress), var(--colour-secondary) var(--slider-progress));
+}
+
+.ds-slider::-moz-range-track {
+  block-size: var(--slider-track);
+  border: 0.4px solid var(--colour-border);
+  border-radius: 999px;
+  background: var(--colour-secondary);
+}
+
+.ds-slider::-moz-range-progress {
+  block-size: var(--slider-track);
+  border-radius: 999px;
+  background: var(--colour-primary);
+}
+
+.ds-slider::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: var(--slider-width);
+  block-size: var(--slider-width);
+  margin-block-start: calc((var(--slider-track) - var(--slider-width)) / 2);
+  border: 1px solid var(--colour-accent);
+  border-radius: 50%;
+  background: var(--colour-primary);
+  mask: url("./field-icons/slider.svg") center no-repeat;
+}
+
+.ds-slider::-moz-range-thumb {
+  inline-size: var(--slider-width);
+  block-size: var(--slider-width);
+  border: 1px solid var(--colour-accent);
+  border-radius: 50%;
+  background: var(--colour-primary);
+  mask: url("./field-icons/slider.svg") center no-repeat;
+}
+
+.ds-slider:disabled {
+  --colour-primary: var(--colour-neutral-border);
+  cursor: not-allowed;
+}
+
+.ds-lock {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+  border: 1px solid var(--colour-border);
+  border-radius: 50%;
+  background: var(--colour-surface);
+  color: var(--colour-accent);
+  cursor: pointer;
+}
+
+.ds-lock[aria-pressed="true"] {
+  background: var(--colour-primary);
+  border-color: var(--colour-accent);
+  color: var(--colour-on-accent);
+}
+
+.ds-lock:disabled {
+  cursor: not-allowed;
+}
+
+.ds-field-lock-open {
+  --field-icon: url("./field-icons/lock-open.svg");
+  inline-size: 18px;
+  block-size: 20px;
+}
+
+.ds-field-lock-closed {
+  --field-icon: url("./field-icons/lock-closed.svg");
+  inline-size: 28px;
+  block-size: 31px;
+}
+
+:is(.ds-field-control, .ds-field-clear, .ds-dropdown-request, .ds-stepper-value, .ds-slider, .ds-lock):focus-visible {
+  outline: 2px solid var(--colour-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .ds-field {
+    gap: 8px;
+  }
+
+  .ds-field-control,
+  .ds-dropdown-search {
+    min-block-size: 52px;
+    gap: 8px;
+  }
+
+  .ds-field-control,
+  .ds-field-label,
+  .ds-dropdown-option,
+  .ds-dropdown-search input,
+  .ds-dropdown-empty,
+  .ds-dropdown-request,
+  .ds-stepper-row,
+  .ds-stepper-values {
+    font-size: 20px;
+  }
+
+  .ds-dropdown-panel {
+    gap: 12px;
+    border-radius: 24px;
+  }
+
+  .ds-dropdown-option {
+    min-block-size: 48px;
+  }
+
+  .ds-dropdown-empty:not(:empty),
+  .ds-dropdown-panel[data-filtered="true"] .ds-dropdown-request {
+    font-size: 20px;
+  }
+
+  .ds-dropdown-request,
+  .ds-stepper-value,
+  .ds-slider,
+  .ds-lock {
+    min-block-size: 44px;
+  }
+
+  .ds-lock {
+    inline-size: 44px;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-field-icon {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .ds-slider {
+    appearance: auto;
+  }
+}
+
+.ds-number-field { position: relative; }
+.ds-number-input {
+  padding-inline-end: 64px;
+  appearance: textfield;
+}
+.ds-number-input::-webkit-inner-spin-button { appearance: none; }
+.ds-number-arrows {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 12px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+.ds-number-arrows::before {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: url("./field-icons/target-step.svg") center / 24px no-repeat;
+  pointer-events: none;
+  content: "";
+}
+.ds-number-arrows button {
+  inline-size: 40px;
+  block-size: 24px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ds-number-arrows button:disabled { cursor: not-allowed; }
+
+.ds-dropdown-panel .scroll-fade-viewport {
+  max-block-size: min(231px, max(55px, calc(var(--dropdown-available, 400px) - 177px)));
+}
