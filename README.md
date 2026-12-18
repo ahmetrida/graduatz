@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/images/readme-logo.png" width="128" height="128" alt="Graduatz logo"></p>
 
-<h1 align="center">Graduatz</h1>
+<h1 align="center">Graduatz: Smart Academic Planner</h1>
 
-<p align="center"><strong>Smart Academic Planner for SPPU Students</strong></p>
+<p align="center"><strong>A Smart Academic Planner for University Students</strong></p>
 
 <p align="center"><img src="docs/images/public-badges.png" width="419" height="30" alt="Beta Candidate · React · TypeScript · Vite · Node.js 24"></p>
 
@@ -12,8 +12,6 @@
 
 <p align="center"><a href="#features">Features</a> · <a href="#quick-start">Quick Start</a> · <a href="#beta-limits-and-privacy">Beta Limits</a> · <a href="#licensing">Licensing</a></p>
 
-<p align="center"><img src="docs/images/public-home.png" width="900" alt="Graduatz homepage with Cassian, the provisional estimate warning and tabs for Result, CGPA, Target and PYQs"></p>
-
 ## Features
 
 | Tool | What You Can Do |
@@ -22,8 +20,6 @@
 | **CGPA** | Calculate a credit-weighted estimate from your semester SGPAs. |
 | **Target** | Generate a marks plan for an SGPA or CGPA goal. Keep known marks locked. |
 | **Previous Question Papers** | Browse official SPPU exam archives by session. |
-
-<p align="center"><img src="docs/images/public-cgpa.png" width="750" alt="Estimated CGPA of 8.00 from three illustrative semesters, with a provisional result warning"></p>
 
 <p align="center"><sub>CGPA example using illustrative inputs.</sub></p>
 
